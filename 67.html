@@ -206,7 +206,7 @@
     <p>在 Σ 系中，直尺静止且与 x 轴夹角 θ。观察者以速度 <i>v</i> 沿 x 轴运动。<br>
     <strong>观察者看到的直尺与 x 轴夹角 θ' 如何变化？</strong></p>
     <div class="formula-badge">
-        tan θ' = tan θ / √(1 - v²/c²) &nbsp;&nbsp;→&nbsp;&nbsp; θ' = arctan(tanθ / γ)
+        tan θ' = γ·tan θ = tan θ / √(1 - v²/c²) &nbsp;&nbsp;→&nbsp;&nbsp; θ' = arctan(γ·tanθ)
     </div>
 </div>
 
@@ -230,8 +230,8 @@
     <div class="calc-step">
         <div class="step-title">❸ 观察者看到的倾角</div>
         <div class="step-formula">
-            tan θ' = Δy' / Δx' = (l·sinθ) / (γ·l·cosθ)<br>
-            → <strong>tan θ' = tan θ / γ = tan θ · √(1-β²)</strong>
+            沿运动方向长度收缩、垂直方向不变：Δx' = l·cosθ / γ，Δy' = l·sinθ<br>
+            → <strong>tan θ' = Δy'/Δx' = γ·tan θ = tan θ / √(1-β²)（θ' 变大）</strong>
         </div>
     </div>
     <div class="calc-result">
@@ -432,10 +432,10 @@
         staticRuler = createRulerFromOrigin(rulerLength, angleDeg, 0xff6666, 0.5, 0);
         scene.add(staticRuler);
         
-        // 计算观察者看到的角度: tanθ' = tanθ / γ
+        // 计算观察者看到的角度: tanθ' = γ·tanθ
         const gamma = 1 / Math.sqrt(1 - beta * beta);
         const tanTheta = Math.tan(angleDeg * Math.PI / 180);
-        const tanThetaPrime = tanTheta / gamma;
+        const tanThetaPrime = tanTheta * gamma;
         let observedAngleDeg = Math.atan(tanThetaPrime) * 180 / Math.PI;
         if (observedAngleDeg < 0) observedAngleDeg += 180;
         

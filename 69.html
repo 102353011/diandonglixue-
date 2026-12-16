@@ -184,10 +184,10 @@
 
 <div id="info-panel">
     <h1>🚀 相对论：火箭匀加速运动 | 时间膨胀效应 (慢速演示)</h1>
-    <p>火箭从静止开始匀加速，瞬时惯性系中加速度 a = 20 m/s²，最终速度 v = √0.999 c。<br>
+    <p>火箭从静止开始匀加速，瞬时惯性系中加速度 a = 20 m/s²，最终速度 v = √0.9999 c ≈ 0.99995c。<br>
     <strong>静止系时钟 t 与火箭内时钟 t' 各需多少时间？</strong></p>
     <div class="formula-badge">
-        静止系时间: t = (v/a) / √(1-β²) ≈ 15.0 年 &nbsp;|&nbsp; 火箭固有时: t' = (c/a)·arsinh(βγ) ≈ 1.97 年
+        静止系时间: t = (v/a) / √(1-β²) ≈ 47.5 年 &nbsp;|&nbsp; 火箭固有时: t' = (c/a)·arsinh(βγ) ≈ 2.52 年
     </div>
 </div>
 
@@ -196,7 +196,7 @@
     <div class="calc-step">
         <div class="step-title">❶ 已知参数</div>
         <div class="step-formula">
-            最终速度 v = √0.999 c ≈ 0.9995c<br>
+            最终速度 v = √0.9999 c ≈ 0.99995c（γ ≈ 100）<br>
             固有加速度 a = 20 m/s² ≈ 2.06 ly/y²
         </div>
     </div>
@@ -205,14 +205,14 @@
         <div class="step-formula">
             相对论匀加速公式：v = a·t / √(1 + (a·t/c)²)<br>
             解得 t = (v/a) / √(1-β²) = γ·v/a<br>
-            代入数值：t ≈ 15.0 年
+            代入数值：β=0.99995，γ=100，t = (βc/a)·γ ≈ 47.5 年
         </div>
     </div>
     <div class="calc-step">
         <div class="step-title">❸ 火箭固有时</div>
         <div class="step-formula">
             火箭内时间：τ = (c/a)·arsinh(a·t/c)<br>
-            代入得 τ ≈ 1.97 年
+            代入得 γβ = 99.995，τ = (c/a)·arsinh(99.995) ≈ 2.52 年
         </div>
     </div>
     <div class="calc-result">
@@ -228,8 +228,8 @@
 <div id="control-bar">
     <div class="ctrl-group">
         <label>🚀 最终速度 β = v/c</label>
-        <input type="range" id="vSlider" min="0.7" max="0.9999" step="0.0005" value="0.9995">
-        <span class="value" id="vValue">0.9995</span>
+        <input type="range" id="vSlider" min="0.7" max="0.99995" step="0.00005" value="0.99995">
+        <span class="value" id="vValue">0.99995</span>
     </div>
     <div class="ctrl-group">
         <label>⚡ 固有加速度 a (m/s²)</label>
@@ -339,14 +339,14 @@
     let rocketGroup = null;
     let rocketPositionX = -10;
     let rocketVelocity = 0;
-    let currentBeta = 0.9995;
+    let currentBeta = 0.99995;
     let currentA = 20;        // m/s²
     
     // 动画时间 (模拟) - 放慢演示速度，实际物理时间按比例缩放
     let simTime = 0;           // 模拟物理时间 (秒)
     let simTimeRocket = 0;     // 火箭固有时 (秒)
     let isAccelerating = true;
-    let targetBeta = 0.9995;
+    let targetBeta = 0.99995;
     
     // 演示时间缩放因子：让动画看起来更慢，但物理计算仍正确
     // 实际火箭到达终点需要约47.5年，演示中我们让动画时长约60秒
