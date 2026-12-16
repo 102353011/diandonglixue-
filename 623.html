@@ -24,7 +24,7 @@ function update(){
     document.getElementById('betaVal').innerText=beta; document.getElementById('y0Val').innerText=document.getElementById('y0').value;
     const gamma=1/Math.sqrt(1-beta*beta); const q=1e-9; const eps0=8.85e-12;
     const F0=q*q/(4*Math.PI*eps0*y0*y0);
-    const F21=-F0; const F12=F0/gamma;
+    const F21=-F0; const F12=F0*gamma;
     document.getElementById('F21').innerText=F21.toExponential(3); document.getElementById('F12').innerText=F12.toExponential(3);
     document.getElementById('ratio').innerText=(1/gamma).toFixed(4);
     if(q1) scene.remove(q1); if(q2) scene.remove(q2);

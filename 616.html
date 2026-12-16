@@ -3,7 +3,7 @@
 <head><meta charset="UTF-8"><title>相对论：运动带电直线与点电荷的相互作用</title><style>body{margin:0;overflow:hidden;font-family:monospace}#info{position:absolute;top:20px;left:20px;background:rgba(0,0,0,0.7);padding:12px;border-radius:12px;color:#fff;z-index:20}#calc{position:absolute;top:20px;right:20px;width:260px;background:rgba(0,0,0,0.7);padding:12px;border-radius:12px;color:#ffdd99;z-index:20}#control{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(0,0,0,0.7);border-radius:40px;padding:10px;display:flex;gap:20px;justify-content:center;z-index:20}</style></head>
 <body>
 <div id="info"><h1>⚡ 运动带电直线与点电荷的相互作用</h1><p>无限长均匀带电直线(线密度λ)以速度v运动，点电荷q平行运动，相距d</p></div>
-<div id="calc"><h3>📐 力的大小</h3><div>F = λq/(2πε₀d)  (与速度无关!)</div><div id="forceDisplay">当前力: <span id="forceVal">0.00</span> N (相对论不变)</div></div>
+<div id="calc"><h3>📐 力的大小</h3><div>F = λq(1-β²)/(2πε₀d)（随速度增大而减小）</div><div id="forceDisplay">当前力: <span id="forceVal">0.00</span> N (运动时比静止小 1/γ²)</div></div>
 <div id="control"><div><label>线密度 λ (nC/m)</label><input type="range" id="lambda" min="1" max="20" step="1" value="10"><span id="lambdaVal">10</span></div>
 <div><label>速度 β = v/c</label><input type="range" id="beta" min="0" max="0.95" step="0.01" value="0.5"><span id="betaVal">0.50</span></div>
 <div><label>距离 d (cm)</label><input type="range" id="dist" min="2" max="15" step="1" value="8"><span id="distVal">8</span></div>
@@ -29,7 +29,7 @@ function update(){
     document.getElementById('betaVal').innerText=beta.toFixed(2);
     document.getElementById('distVal').innerText=document.getElementById('dist').value;
     const eps0=8.85e-12; const q=1e-9;
-    const F=lambda*q/(2*Math.PI*eps0*d);
+    const F=lambda*q*(1-beta*beta)/(2*Math.PI*eps0*d);
     document.getElementById('forceVal').innerText=F.toExponential(3);
     if(lineCharge) scene.remove(lineCharge);
     const points=[];

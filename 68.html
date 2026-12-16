@@ -192,7 +192,7 @@
     <p>Σ 和 Σ' 沿 x 轴相对运动，速度 v。原点相遇时 t = t' = 0。<br>
     <strong>Σ 系中某点 (x, y, z) 处的时钟与 Σ' 系中何处的时钟相遇时，指示的时刻相同？</strong></p>
     <div class="formula-badge">
-        相遇点满足：x' = -γ·x，且 t' = t = γ·(x/v)·(1 - 1/γ)
+        相遇点满足：x' = -x，且 t' = t = γ·(x/v)·(1 - 1/γ)
     </div>
 </div>
 
@@ -222,7 +222,7 @@
         <div class="step-title">❹ 求解相遇条件</div>
         <div class="step-formula">
             t = (γ·vx/c²)/(γ-1) = (x/v)·(1 + 1/γ)  <br>
-            且 x' = γ(x - vt) = -γ·x/(γ+1) = -x·(γ/(γ+1))
+            且 x' = γ(x - vt) = γ[x - x(1+1/γ)] = -x
         </div>
     </div>
     <div class="calc-result">
@@ -424,7 +424,7 @@
         // 根据公式: t = (x/v) * (1 + 1/γ)
         const t_over_xv = (1 + 1/gammaVal);
         // x' = -γ·x/(γ+1)
-        const xprime_ratio = -gammaVal / (gammaVal + 1);
+        const xprime_ratio = -1;
         
         document.getElementById('meet-time').innerHTML = t_over_xv.toFixed(4);
         document.getElementById('meet-xprime').innerHTML = Math.abs(xprime_ratio).toFixed(4);

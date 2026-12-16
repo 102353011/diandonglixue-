@@ -22,7 +22,7 @@ let electron, photonIn, photonOut;
 function update(){
     const EkeV=parseFloat(document.getElementById('energy').value); const thetaDeg=parseFloat(document.getElementById('theta').value);
     document.getElementById('energyVal').innerText=EkeV; document.getElementById('thetaVal').innerText=thetaDeg+"°";
-    const hc=1.23984193e-6; const m0c2=511e-6; const lambda=hc/EkeV; const lambdaPrime=lambda+2.426e-12*Math.sin(thetaDeg*Math.PI/360)**2;
+    const hc=1.23984193e-9; const m0c2=511e-6; const lambda=hc/EkeV; const lambdaPrime=lambda+2.426e-12*Math.sin(thetaDeg*Math.PI/360)**2;
     document.getElementById('lambdaIn').innerText=(lambda*1e12).toFixed(3);
     document.getElementById('lambdaOut').innerText=(lambdaPrime*1e12).toFixed(3);
     document.getElementById('deltaLambda').innerText=((lambdaPrime-lambda)*1e12).toFixed(3);

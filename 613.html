@@ -18,7 +18,7 @@
 </head>
 <body>
 <div id="info-panel"><h1>⚡ 电磁场变换 | 寻找纯电场/纯磁场参考系</h1><p>在S系中E⊥B。寻找S'系（沿E×B方向运动），使其中只有电场或只有磁场。</p></div>
-<div id="calc-panel"><h3>📐 变换条件</h3><div>若 |E| &lt; c|B|：v = (E×B)/B² → 纯电场</div><div>若 |E| &gt; c|B|：v = (c²/E²) B → 纯磁场</div><div class="result-value" id="formulaResult">当前: |E| &lt; c|B| → v = <span id="vValue">0.00</span>c</div></div>
+<div id="calc-panel"><h3>📐 变换条件</h3><div>若 |E| &lt; c|B|：v = (E×B)/B² → 纯电场</div><div>若 |E| &gt; c|B|：v = c²(E×B)/E² → 纯磁场</div><div class="result-value" id="formulaResult">当前: |E| &lt; c|B| → v = <span id="vValue">0.00</span>c</div></div>
 <div id="control-bar"><div class="ctrl-group"><label>电场 Ex</label><input type="range" id="ex" min="0" max="2" step="0.01" value="1.0"><span id="exVal">1.00</span></div>
 <div class="ctrl-group"><label>电场 Ey</label><input type="range" id="ey" min="0" max="2" step="0.01" value="0"><span id="eyVal">0.00</span></div>
 <div class="ctrl-group"><label>磁场 Bz</label><input type="range" id="bz" min="0" max="2" step="0.01" value="1.2"><span id="bzVal">1.20</span></div>
@@ -46,7 +46,7 @@ function updateFields(){
     bArrow=new THREE.ArrowHelper(new THREE.Vector3(0,0,Math.sign(bz)), new THREE.Vector3(0,-0.8,0), Math.abs(bz)*1.2, 0x66ff66, 0.6, 0.4);
     let vBeta=0; let mode="";
     if(Math.abs(B)>1e-6 && E<B){ vBeta=E/B; mode="纯电场 (E' ≠ 0, B'=0)"; }
-    else if(E>1e-6 && E>B){ vBeta=Math.pow(B/E,2); mode="纯磁场 (B' ≠ 0, E'=0)"; }
+    else if(E>1e-6 && E>B){ vBeta=B/E; mode="纯磁场 (B' ≠ 0, E'=0)"; }
     else{ mode="|E| = c|B|，任意系均混合"; vBeta=0; }
     document.getElementById('vValue').innerText=vBeta.toFixed(4);
     document.getElementById('formulaResult').innerHTML=`${mode}<br>v = ${vBeta.toFixed(4)}c`;
