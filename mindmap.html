@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>狭义相对论思维导图 · 可缩放版</title>
+<style>
+  :root{ --ink:#1f2430; --sub:#5c6675; --line:#e2e6ef; --bg:#f6f7fb; --accent:#4a6cf7; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+       line-height:1.7;-webkit-text-size-adjust:100%}
+  header{padding:18px 16px 10px;background:#fff;border-bottom:1px solid var(--line)}
+  h1{margin:0 0 6px;font-size:19px;letter-spacing:.3px}
+  .hint{font-size:13px;color:var(--sub);margin:0}
+  main{padding:14px 12px 40px;max-width:1100px;margin:0 auto}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 16px;
+        box-shadow:0 1px 2px rgba(20,30,60,.04)}
+  .card h2{margin:2px 0 4px;font-size:15px}
+  .card p{margin:0 0 10px;font-size:12.5px;color:var(--sub)}
+  .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+  button{font:inherit;font-size:13px;padding:5px 11px;border-radius:9px;border:1px solid var(--line);
+         background:#fff;color:var(--ink);cursor:pointer}
+  button:active{background:#eef1f9}
+  .zoom{width:120px;accent-color:var(--accent)}
+  .open{font-size:12.5px;color:var(--accent);text-decoration:none}
+  .stage{overflow:auto;border:1px dashed var(--line);border-radius:10px;background:#fafbfe;
+         padding:8px;max-height:70vh;-webkit-overflow-scrolling:touch}
+  .stage img{display:block;height:auto;max-width:none;transition:width .12s ease}
+  ol.outline{font-size:14px;padding-left:20px;margin:6px 0 0}
+  ol.outline>li{margin:0 0 8px}
+  ol.outline ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--sub)}
+  code{background:#f1f3f9;padding:1px 5px;border-radius:5px;font-size:12px}
+  footer{text-align:center;font-size:12px;color:#94a0b4;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>狭义相对论 · 思维导图</h1>
+  <p class="hint">手机上看不清就拖下面的滑杆放大，或在图里双指缩放；“查看原图”可看最大清晰度。</p>
+</header>
+<main>
+
+  <section class="card">
+    <h2>主图 · 总览（推荐先看这张）</h2>
+    <p>中间是狭义相对论，右侧：实验基础与历史背景、基本原理与数学框架、相对论时空效应、四维时空形式；左侧：相对论力学体系、电动力学相对论化、分析力学形式与展望。</p>
+    <div class="toolbar">
+      <button data-z="out">－ 缩小</button>
+      <input class="zoom" type="range" min="50" max="400" value="100" data-target="img1">
+      <button data-z="in">＋ 放大</button>
+      <a class="open" href="mindmap_main.png" target="_blank" rel="noopener">查看原图 →</a>
+    </div>
+    <div class="stage" id="stage1"><img id="img1" src="mindmap_main.png" alt="狭义相对论思维导图主图"></div>
+  </section>
+
+  <section class="card">
+    <h2>文字版框架（图看不清就看这里）</h2>
+    <ol class="outline">
+      <li><b>实验基础与历史背景</b>
+        <ul><li>经典理论的危机：牛顿绝对时空观局限、麦克斯韦方程组与伽利略变换矛盾</li>
+            <li>迈克耳孙–莫雷实验：精度约 10⁻¹⁰，未检测到以太风，光速各向同性</li>
+            <li>结论：否定绝对参考系，光速与光源运动状态无关</li></ul></li>
+      <li><b>基本原理与数学框架</b>
+        <ul><li>两大基本假设：相对性原理、光速不变原理</li>
+            <li>时空间隔不变：s² = c²t² − x² − y² − z²</li>
+            <li>洛伦兹变换：低速下退化为伽利略变换</li></ul></li>
+      <li><b>相对论时空效应</b>
+        <ul><li>时空结构分类：类时间隔、类光间隔、类空间隔</li>
+            <li>因果律约束：类时/类光间隔内因果顺序在所有参考系中保持</li>
+            <li>三大核心效应：同时的相对性、时间延缓 t = γτ、长度收缩 L = L₀/γ</li>
+            <li>相对论速度变换：合成速度不超过 c</li></ul></li>
+      <li><b>四维时空形式</b>
+        <ul><li>四维矢量与张量：统一时间与空间、能量与动量</li>
+            <li>电磁场张量：电场与磁场的统一描述</li>
+            <li>协变性思想：物理规律在洛伦兹变换下形式不变</li></ul></li>
+      <li><b>电动力学相对论化</b>
+        <ul><li>四维电流与四维势：电荷守恒的自然表达</li>
+            <li>电磁场的变换规律：E、B 混合变换，E²/c² − B² 不变</li></ul></li>
+      <li><b>相对论力学体系</b>
+        <ul><li>质能关系：E = mc²，动能 Eₖ = (γ−1)m₀c²</li>
+            <li>质能·动量关系：E² = p²c² + m₀²c⁴</li>
+            <li>动力学方程：四维力的协变形式，粒子物理中的核心工具</li>
+            <li>验证与应用：核反应中的质量亏损、加速器与宇宙线观测</li></ul></li>
+      <li><b>分析力学形式与展望</b>
+        <ul><li>相对论拉格朗日量与哈密顿量，最小作用量原理的相对论形式</li>
+            <li>非相对论极限：低速下回到牛顿力学</li>
+            <li>意义：为量子场论与广义相对论奠基</li></ul></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>补充图一 · 发展脉络细化版</h2>
+    <p>从历史发展和实验基础讲起，一直铺到数学框架与核心效应，细节最多。</p>
+    <div class="toolbar">
+      <button data-z="out">－ 缩小</button>
+      <input class="zoom" type="range" min="50" max="400" value="100" data-target="img2">
+      <button data-z="in">＋ 放大</button>
+      <a class="open" href="mindmap_extra1.png" target="_blank" rel="noopener">查看原图 →</a>
+    </div>
+    <div class="stage"><img id="img2" src="mindmap_extra1.png" alt="相对论思维导图·发展脉络细化版"></div>
+  </section>
+
+  <section class="card">
+    <h2>补充图二 · 七大板块版</h2>
+    <p>分成七个板块，一条条列到公式和结论，适合对着复习。</p>
+    <div class="toolbar">
+      <button data-z="out">－ 缩小</button>
+      <input class="zoom" type="range" min="50" max="400" value="100" data-target="img3">
+      <button data-z="in">＋ 放大</button>
+      <a class="open" href="mindmap_extra2.png" target="_blank" rel="noopener">查看原图 →</a>
+    </div>
+    <div class="stage"><img id="img3" src="mindmap_extra2.png" alt="相对论思维导图·七大板块版"></div>
+  </section>
+
+</main>
+<footer>电动力学 · 狭义相对论 · 思维导图</footer>
+<script>
+  // 每张图独立控制缩放：按原图宽度的百分比设置
+  var map = {};
+  document.querySelectorAll('.zoom').forEach(function(range){
+    var img = document.getElementById(range.dataset.target);
+    map[range.dataset.target] = {range:range, img:img};
+    var nat = img.naturalWidth || 1600;
+    function apply(){
+      var p = parseInt(range.value,10)/100;
+      img.style.width = Math.round(nat*p) + 'px';
+    }
+    if (img.complete) apply(); else img.addEventListener('load', apply);
+    range.addEventListener('input', apply);
+    var bar = range.closest('.toolbar');
+    bar.querySelector('[data-z="in"]').addEventListener('click', function(){
+      range.value = Math.min(400, parseInt(range.value,10)+25); apply();
+    });
+    bar.querySelector('[data-z="out"]').addEventListener('click', function(){
+      range.value = Math.max(50, parseInt(range.value,10)-25); apply();
+    });
+  });
+</script>
+</body>
+</html>
