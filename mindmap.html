@@ -46,7 +46,7 @@
     <p>中间是狭义相对论，右侧：实验基础与历史背景、基本原理与数学框架、相对论时空效应、四维时空形式；左侧：相对论力学体系、电动力学相对论化、分析力学形式与展望。</p>
     <div class="toolbar">
       <button data-z="out">－ 缩小</button>
-      <input class="zoom" type="range" min="50" max="400" value="100" data-target="img1">
+      <input class="zoom" type="range" min="40" max="400" value="100" data-target="img1">
       <button data-z="in">＋ 放大</button>
       <a class="open" href="mindmap_main.png" target="_blank" rel="noopener">查看原图 →</a>
     </div>
@@ -93,7 +93,7 @@
     <p>从历史发展和实验基础讲起，一直铺到数学框架与核心效应，细节最多。</p>
     <div class="toolbar">
       <button data-z="out">－ 缩小</button>
-      <input class="zoom" type="range" min="50" max="400" value="100" data-target="img2">
+      <input class="zoom" type="range" min="40" max="400" value="100" data-target="img2">
       <button data-z="in">＋ 放大</button>
       <a class="open" href="mindmap_extra1.png" target="_blank" rel="noopener">查看原图 →</a>
     </div>
@@ -105,7 +105,7 @@
     <p>分成七个板块，一条条列到公式和结论，适合对着复习。</p>
     <div class="toolbar">
       <button data-z="out">－ 缩小</button>
-      <input class="zoom" type="range" min="50" max="400" value="100" data-target="img3">
+      <input class="zoom" type="range" min="40" max="400" value="100" data-target="img3">
       <button data-z="in">＋ 放大</button>
       <a class="open" href="mindmap_extra2.png" target="_blank" rel="noopener">查看原图 →</a>
     </div>
@@ -115,24 +115,28 @@
 </main>
 <footer>电动力学 · 狭义相对论 · 思维导图</footer>
 <script>
-  // 每张图独立控制缩放：按原图宽度的百分比设置
-  var map = {};
+  // 默认按容器宽度铺满（fit），滑杆在此基础上按百分比放大/缩小
   document.querySelectorAll('.zoom').forEach(function(range){
     var img = document.getElementById(range.dataset.target);
-    map[range.dataset.target] = {range:range, img:img};
-    var nat = img.naturalWidth || 1600;
+    var stage = img.parentElement;
+
     function apply(){
+      var fit = Math.max(200, stage.clientWidth - 16);
       var p = parseInt(range.value,10)/100;
-      img.style.width = Math.round(nat*p) + 'px';
+      img.style.width = Math.round(fit * p) + 'px';
     }
-    if (img.complete) apply(); else img.addEventListener('load', apply);
+
+    range.value = 100;
     range.addEventListener('input', apply);
+    if (img.complete) apply(); else img.addEventListener('load', apply);
+    window.addEventListener('resize', apply);
+
     var bar = range.closest('.toolbar');
     bar.querySelector('[data-z="in"]').addEventListener('click', function(){
       range.value = Math.min(400, parseInt(range.value,10)+25); apply();
     });
     bar.querySelector('[data-z="out"]').addEventListener('click', function(){
-      range.value = Math.max(50, parseInt(range.value,10)-25); apply();
+      range.value = Math.max(40, parseInt(range.value,10)-20); apply();
     });
   });
 </script>
